@@ -1,0 +1,3 @@
+pollster,date,date_start,date_end,sample_size
+MRB,2019-05-21,2019-05-20,2019-05-23,1000.0
+MARC,2019-05-21,2019-05-20,2019-05-23,1507.0

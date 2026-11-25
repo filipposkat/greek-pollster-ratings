@@ -3,27 +3,33 @@
 
 Full methodology description available at: https://kalpicast.gr/en/methodology/pollster-ratings
 
-## Ratings structure
+## Repository structure
 
-Historical ratings are organized by basis and release year. Vote-intention files use the unprefixed names; vote-estimate files use the `ve_` prefix.
+Poll inputs are grouped by election. Historical rating releases are grouped by basis and publication year. The unprefixed rating series is for vote-intention polls; the `ve_` series is for vote-estimate polls.
 
 ```text
 .
 ├── data/
+│   ├── polls/
+│   │   └── <election_id>/
+│   │       ├── <election_id>_from_vote_estimate.csv
+│   │       └── <election_id>_from_vote_intention.csv
 │   └── ratings/
-│       ├── vote_intention/
+│       ├── vote_estimate/
 │       │   └── YYYY/
-│       │       ├── pollster_ratings_YYYY_vX.X.csv
-│       │       └── pollster_ratings_YYYY_vX.X.ods
-│       └── vote_estimate/
+│       │       └── ve_pollster_ratings_YYYY_vX.X.csv
+│       └── vote_intention/
 │           └── YYYY/
-│               └── ve_pollster_ratings_YYYY_vX.X.csv
+│               ├── pollster_ratings_YYYY_vX.X.csv
+│               └── pollster_ratings_YYYY_vX.X.ods
+├── scripts/
+│   └── csv_to_ods.py
 ├── pollster_ratings_latest.csv
 ├── pollster_ratings_latest.ods
 └── ve_pollster_ratings_latest.csv
 ```
 
-`YYYY` is the release year and `X.X` is the version number.
+`YYYY` is the release year and `X.X` is the version number. Each root-level `latest` file is the current release for its rating basis. Vote-estimate ratings are published as CSV files.
 
 ### Column	Description (pollster_ratings.csv)
 - starRating:	A star rating ranging from 1 – 5 based exclusively on balancedScore (more stars is better)
