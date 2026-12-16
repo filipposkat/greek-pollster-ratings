@@ -66,7 +66,8 @@ should be opened as GitHub issues.
 - biasScore:	The standardized and shrunk rms_mean_bias_pm. The shrinkage is performed using the Bayesian Stacking Normal-Normal formula:\
   Shrunk value = $`m_0*s_0^2/(s_0^2+s^2) + m*s^2/(s_0^2+s^2)`$,\
   where m0=Mean (across pollsters) of IQR-winsorized  rms_mean_bias_pm, s0=tau (Sampling heterogeneity of the RMS estimator, as estimated by DerSimonian–Laird formula), m=Pollster specific rms_mean_bias_pm, s=Pollster specific sampling std of estimator= std_rms_mean_bias_pm/sqrt(elections_eval)
-- elections_eval:	The number of elections used for the evaluation of the pollster. Higher elections allow for larger confidence in the performance and lower numbers increase the shrinkage making scores more average,
+- elections_eval:	The number of elections used for the evaluation of the pollster. Higher elections allow for larger confidence in the performance and lower numbers increase the shrinkage making scores more average.
+- neff_elections: The Kish's effective number for elections_eval of the pollster. This is a weighted version of elections_eval, where more recent elections are given larger weights.
 - w_prior_logScore:	The Bayesian stacking weight of the prior for logScore
 - w_prior_biasScore:	The Bayesian stacking weight of the prior for biasScore
 - mean_neg_logL:	The weighted mean negative log-likelihood of pollster’s polls, according to actual election outcome and poll effective sample size (adjusted by days till election). The weighting is a time weight giving larger weights to more recent elections, specifically a negative exponential formula with half life of 4 years is used.
